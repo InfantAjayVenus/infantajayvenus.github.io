@@ -1,0 +1,25 @@
+---
+tags:
+  - design-patterns
+---
+- Visitor Pattern is a behavioural design pattern which concerns with different types of operations and different types of object those operations act upon.
+- Here the operations must be acting upon all the types of the objects and the number of operations required by the business may be dynamic, which makes implementing the operation as a part of the object's type itself a costly choice, since implementing a new operation means, modifying all the types.
+- Also here, the number of types are generally not growing as rapidly as the number of operations.
+- In Visitor Pattern, A common visitor for an operation is created and is passed to each type, where the type implements `Visitable` interface.
+	- The visitor implements a handler for each of those types, which are defined by a Visitor interface, so that each type knows before hand which handler to call when a visitor is passed to it.
+	- When the visitor is passed to the object's visitable interface implementation, the implementation calls the specific handler of it's type and passes itself back to the handler.
+	- This allows for all the code related to the operation to be grouped together. Hence any change in the operation will happen only within the files related to the operation leaving the types themselves untouched.
+	- In addition, for a given operation, the same visitor instance will get passed across all the objects, which means, the visitor could also hold on to a traversal state, allowing it to remember details of previous visits, which could help in cases of hierarchical computations or where order matters.
+- **Trade-Offs**:
+	- Given a system with K operations, when a new type is implemented, all the K operations has to implement a handler for the new type, even if it's a no-op. This makes implementing a new type a bit costlier or boilerplate heavy, even if the type isn't concerned with the operation.
+		- To enforce the implementation of the handler, every type should be made Visitable by default i.e., the Base type / interface that every type inherits should be visitable.
+	- If the number of types are huge, then even though all the code related to a specific operation is grouped together, every newly implemented operation will have to implement a huge number of methods.
+	- **BaseVisitor** technique, the above can be mitigated by implementing a BaseVisitor with no-op for all types and the operation specific visitor inheriting the BaseVisitor and overriding only the handlers of the types that are concerned with the operation. This allows implementing a new type with only additional change in the BaseVisitor.
+		- But this may lead to silent failures where new type and new operations are being implemented in parallel and the operation missed to override the new type.
+### Examples
+- Export operations
+	- There could be more than one export operations (export as json, export as pdf etc.,), but the data the export operates on are of fixed set of types.
+- Discount / Tax calculators
+	- There could be as many financial or analytical operations in an app, but the data they operate on are usually a fixed set.
+- Code Tooling
+	- There could be as many operations like linting, formatting etc., on a code base's AST, but the type of nodes on the AST are usually a fixed set for the time being.

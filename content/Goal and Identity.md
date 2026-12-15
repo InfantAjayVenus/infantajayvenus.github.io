@@ -1,0 +1,13 @@
+---
+tags:
+  - productivity
+  - tips
+---
+- To achieve a goal, we need to embrace the lifestyle that leads to the goal.
+- We need to view the world through the lens of the idea
+	- We look for information about that goal through the noise
+	- We avoid actions that will keep us from achieving the goal
+	- We try to understand the impact of any action and account for it's effects on the goal itself
+	- The goal slowly becomes our identity.
+	- We become the person for whom this is no more a goal rather a daily deed or regularity
+- We need to overcome all the fears that tries to keep us safe and prepare to be vulnerable

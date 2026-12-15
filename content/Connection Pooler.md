@@ -1,0 +1,18 @@
+---
+tags:
+  - hld
+  - db
+---
+- A connection pooler, reuses existing DB connection to serve multiple query requests to the DB thus preventing connection exhaustion of the DB.
+- It does that by establishing several connections to the DB and keeping them alive.
+- When a number of requests comes in for DB Query, it assigns the N available connections to the first N requests and puts the remaining requests to queue.
+- When a query result is returned, the pooler assigns that connection to the next request in the queue.
+- This allows the DB to serve more queries than it's pool capacity.
+- Connection Poolers also have a `maximum queue size` and `queue timeout` parameters that prevent requests from waiting too long.
+- **Connection Clean up and Polling modes**:
+	- Connection poolers offer various modes where each mode follows a different strategy for managing the connections
+		- *Session Pooling*: The client acquires a session lock and keeps that connection till the session is closed. Here the Clean up is enabled.
+		- *Transaction Pooling*: Locks the connection to a client for a single transaction i.e., `BEGIN` ... `UPDATE`...`COMMIT`or`ROLLBACK` . Here the clean up is disabled as it is an expensive operation.
+		- *Statement Pooling*: Here there's no locking or pinning. The connection is returned to the pool after every query. Here the clean up is disabled as well.
+	- When the clean up like `RESET ALL` or `DISCARD ALL` is disabled by default, it is important to be careful not to have any intermediate resources like states, variables or tables left after a transaction or a query.
+- Connection poolers can also be configured to maintain sub-pools such as write pool and read pool. Such cases require the poolers to parse the query to identify which pool to assign the request to.
