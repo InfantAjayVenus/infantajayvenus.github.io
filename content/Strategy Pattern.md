@@ -1,0 +1,17 @@
+---
+tags:
+  - design-patterns
+---
+- Strategy pattern is a Behavioural design pattern that helps define a single interface to be used across multiple algorithms so that an Orchestrator can invoke an operation without know which algorithm it's referring to.
+- We define a Strategy interface -> Concrete strategies that implement a specific algorithm implements the interface -> a calling code, simply just calls the interface of an instance of the Strategy at runtime.
+	- Here the construction of the strategy is independent from each other so each strategy can take in any kind / number of parameters during construction.
+- This pattern not only provides a common interface to call, but also enforces a common Result type, so it is important to model the result object by understanding the domain well.
+- Strategy pattern is best suited for scenarios where the same operation can be done in different ways and each way may require different configurations.
+- **Examples**
+	- Payment via different payment methods
+	- Rate limiting algorithms
+- Strategy pattern is not suited for scenarios where the same operation can be done in different ways, but the structure of the state of each algorithm is cohesive to the algorithm and the state is separated from the algorithm.
+- Also if the choices of the algorithms are limited, say 2, then a simple `if/else` should be enough rather than the mental over head of setting up and maintaining a Strategy pattern boiler plate.
+- **Negative Examples**
+	- Cache Policies (The data structure of state of each algorithm is vastly different)
+	- Format Data to JSON/CSV only.
